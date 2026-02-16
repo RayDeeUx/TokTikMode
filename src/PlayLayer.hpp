@@ -368,7 +368,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 
 		if (m_level) {
 			switch (m_level->m_levelType) {
-				case GJLevelType::Local:
+				case GJLevelType::Main:
 					username = "@RobTop";
 					break;
 				case GJLevelType::Editor:
