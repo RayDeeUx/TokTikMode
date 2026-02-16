@@ -1,18 +1,15 @@
 {
-	"geode": "4.4.0",
+	"geode": "5.0.0-beta.2",
 	"gd": {
-		"win": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074",
-		"android": "2.2074"
+		"win": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081",
+		"android": "2.2081"
 	},
 	"id": "raydeeux.toktikmode",
 	"name": "TokTikMode",
-	"version": "v1.1.8",
-	"developers": [
-		"RayDeeUx",
-		"Alphalaneous"
-	],
+	"version": "v1.1.9",
+	"developer": "RayDeeUx",
 	"description": "\"Vertical\" mode for Geometry Dash.",
 	"repository": "https://github.com/RayDeeUx/TokTikMode",
 	"settings": {

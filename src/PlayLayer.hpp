@@ -20,6 +20,22 @@ License along with TokTikMode; if not, see
 contributed by Alphalaneous, and adapted to fit my codestyle as well as
 fixing any bugs. --Erymanthus */
 
+// partial programmer meme reference begins here
+/*
+Dear programmer:
+When Alphalaneous and I wrote this code, only god,
+Alphalaneous, and I knew how it worked.
+Now, only god knows it!
+
+Therefore, if you are trying to revise
+these hooks and fail (most miserably),
+please increase this counter as a
+warning for the next person:
+
+total_hours_wasted_here = 39847567483902348540394857940387458765423890157924075630568345204576828014376824056835
+*/
+// partial programmer meme reference ends here
+
 #pragma once
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/utils/web.hpp>

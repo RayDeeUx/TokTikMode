@@ -1,4 +1,6 @@
 # <c-25f4ee>Tok</c><c-fe2c55>Tik</c>Mode Changelog
+## v1.1.9
+- Port to GD 2.2081.
 ## v1.1.8
 - Fix a nasty crash from hooking the wrong PlayLayer function.
   - As part of this bugfix, <c-25f4ee>Tok</c><c-fe2c55>Tik</c>Mode support for levels already part of vanilla GD (and probably levels you play when enabling a fangame mod) has been removed indefinitely.
