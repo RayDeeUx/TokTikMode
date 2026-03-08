@@ -1,6 +1,6 @@
 # <c-25f4ee>Tok</c><c-fe2c55>Tik</c>Mode
 
-### <c-ffff55>As seen on</c> <c-ff0000>You</c>Tube<c-ffff55>!</c> ([EVW](https://youtube.com/watch?v=khNOxO_uq80&t=368), [Colon](https://www.youtube.com/watch?v=9opwXDZc5_s&t=786s))
+### <c-ffff55>As seen on</c> <c-ff0000>You</c>Tube<c-ffff55>!</c> ([EVW](https://youtube.com/watch?v=khNOxO_uq80&t=368), [Colon](https://www.youtube.com/watch?v=9opwXDZc5_s&t=786s), [Zeronium](https://www.youtube.com/watch?v=RORfLAdnB4s&t=341s))
 
 Play <co>Geometry</c> <cj>Dash</c> levels as if you were viewing a <c-25f4ee>Tok</c><c-fe2c55>Tik</c> video. Or if you just want to play <co>Geometry</c> <cj>Dash</c> vertically for whatever reason.
 
