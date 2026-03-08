@@ -30,11 +30,8 @@ class $modify(MyCommentCell, CommentCell) {
 	static void onModify(auto &self) {
 		(void) self.setHookPriority("CommentCell::onGoToLevel", PREFERRED_HOOK_PRIO);
 	}
-	struct Fields {
-		Manager* manager = Manager::getSharedInstance();
-	};
 	void onGoToLevel(cocos2d::CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || m_fields->manager->senderTag == -1) return CommentCell::onGoToLevel(sender);
+		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return CommentCell::onGoToLevel(sender);
 		Utils::showGuardrailAlert();
 	}
 };

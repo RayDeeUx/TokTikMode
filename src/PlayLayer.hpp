@@ -73,7 +73,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		CCSize m_newDesignResolution;
 		CCSize m_originalScreenScale;
 		CCSize m_newScreenScale;
-		Manager* manager = Manager::getSharedInstance();
+
 		float m_scaleFactor = 1.f;
 		float m_degrees = 90.f;
 		bool m_initialized = false;
@@ -536,7 +536,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 
 	void onQuit() {
-		m_fields->manager->senderTag = -1;
+		Manager::getSharedInstance()->senderTag = -1;
 		PlayLayer::onQuit();
 	}
 
@@ -556,7 +556,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		// PauseLayer::create(false)->onQuit(nullptr);
 		PlayLayer::onExit();
-		m_fields->manager->senderTag = -1;
+		Manager::getSharedInstance()->senderTag = -1;
 	}
 
 	void openFriends(CCObject* sender) {
@@ -564,14 +564,14 @@ class $modify(MyPlayLayer, PlayLayer) {
 		m_fields->m_skipZOrder = false;
 		FriendsProfilePage::create(UserListType::Friends)->show();
 		m_fields->m_skipZOrder = true;
-		m_fields->manager->senderTag = sender->getTag();
+		Manager::getSharedInstance()->senderTag = sender->getTag();
 	}
 
 	void openMyLevels(CCObject* sender) {
 		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		GameManager::get()->playMenuMusic();
 		CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, LevelBrowserLayer::scene(GJSearchObject::create(SearchType::MyLevels))));
-		m_fields->manager->senderTag = -1;
+		Manager::getSharedInstance()->senderTag = -1;
 	}
 
 	void openMessages(CCObject* sender) {
@@ -584,7 +584,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 			"Alright"
 		)->show();
 		m_fields->m_skipZOrder = true;
-		// m_fields->manager->senderTag = sender->getTag();
+		// Manager::getSharedInstance()->senderTag = sender->getTag();
 	}
 
 	void openProfile(CCObject* sender) {
@@ -592,6 +592,6 @@ class $modify(MyPlayLayer, PlayLayer) {
 		m_fields->m_skipZOrder = false;
 		GameManager::get()->m_menuLayer->onMyProfile(nullptr);
 		m_fields->m_skipZOrder = true;
-		m_fields->manager->senderTag = sender->getTag();
+		Manager::getSharedInstance()->senderTag = sender->getTag();
 	}
 };

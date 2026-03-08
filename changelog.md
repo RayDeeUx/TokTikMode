@@ -1,4 +1,6 @@
 # <c-25f4ee>Tok</c><c-fe2c55>Tik</c>Mode Changelog
+## v1.1.10
+- Refactor a few things.
 ## v1.1.9
 - Port to GD 2.2081.
 ## v1.1.8

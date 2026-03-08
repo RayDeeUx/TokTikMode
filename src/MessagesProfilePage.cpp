@@ -34,11 +34,8 @@ class $modify(MyMessagesProfilePage, MessagesProfilePage) {
 		(void) self.setHookPriority("MessagesProfilePage::setupCommentsBrowser", MAGIC_NUMBER);
 		(void) self.setHookPriority("MessagesProfilePage::onClose", MAGIC_NUMBER);
 	}
-	struct Fields {
-		Manager* manager = Manager::getSharedInstance();
-	};
 	void onClose(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || m_fields->manager->senderTag == -1) return MessagesProfilePage::onClose(sender);
+		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return MessagesProfilePage::onClose(sender);
 		// re-creation of original code -- see about.md for credits
 		auto touchDispatcher = CCTouchDispatcher::get();
 		if (m_listLayer) touchDispatcher->unregisterForcePrio(m_listLayer);
@@ -46,11 +43,11 @@ class $modify(MyMessagesProfilePage, MessagesProfilePage) {
 		untoggleAll();
 		setKeypadEnabled(false);
 		removeFromParentAndCleanup(true);
-		m_fields->manager->senderTag = -1;
+		Manager::getSharedInstance()->senderTag = -1;
 	}
 	void setupCommentsBrowser(cocos2d::CCArray* p0) {
 		MessagesProfilePage::setupCommentsBrowser(p0);
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || m_fields->manager->senderTag == -1) return;
+		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return;
 		Utils::showFirstTimeAlert();
 	}
 };
