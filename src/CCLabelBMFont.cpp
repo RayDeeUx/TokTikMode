@@ -20,16 +20,14 @@ License along with TokTikMode; if not, see
 #include <Geode/modify/CCLabelBMFont.hpp>
 #include "Utils.hpp"
 
-#define MAGIC_NUMBER (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyCCLabelBMFont, CCLabelBMFont) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("CCLabelBMFont::setBlendFunc", MAGIC_NUMBER);
+		(void) self.setHookPriority("CCLabelBMFont::setBlendFunc", -3999);
 	}
 	void setBlendFunc(ccBlendFunc blendFunc) {
-		if (!Utils::modEnabled() || !PlayLayer::get()) return CCLabelBMFont::setBlendFunc(blendFunc);
+		if (!Manager::getSharedInstance()->enabled || !PlayLayer::get()) return CCLabelBMFont::setBlendFunc(blendFunc);
 		if (this->getID().empty() || !utils::string::startsWith(this->getID(), "raydeeux")) return CCLabelBMFont::setBlendFunc(blendFunc);
 		if (blendFunc.src == GL_ONE_MINUS_DST_COLOR && blendFunc.dst == GL_ONE_MINUS_SRC_ALPHA) return CCLabelBMFont::setBlendFunc({});
 		return CCLabelBMFont::setBlendFunc(blendFunc);

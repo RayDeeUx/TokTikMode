@@ -18,6 +18,7 @@ License along with TokTikMode; if not, see
 
 /* Source code is self-authored. --Erymanthus */
 
+#include "Manager.hpp"
 #include "Utils.hpp"
 
 #define HARD_MODE "realluke.hard_mode"
@@ -25,10 +26,11 @@ License along with TokTikMode; if not, see
 using namespace geode::prelude;
 
 $on_mod(Loaded) {
-	listenForSettingChanges<bool>("enabled", [](bool enabled) {
-		if (Utils::isModLoaded(HARD_MODE)) FLAlertLayer::create("Heads up!", "<cl>Realluke's Hard Mode</c> is loaded. Things will get really messy, but remember that <cr>you</c> signed up for this.\n\n--<cr>Tok</c><cj>Tik</c>Mode", "Close")->show();
+	listenForSettingChanges<bool>("enabled", [](const bool enabledNew) {
+		Manager::getSharedInstance()->enabled = enabledNew;
+		if (enabledNew && Utils::isModLoaded(HARD_MODE)) FLAlertLayer::create("Heads up!", "<cl>Realluke's Hard Mode</c> is loaded. Things will get really messy, but remember that <cr>you</c> signed up for this.\n\n--<cr>Tok</c><cj>Tik</c>Mode", "Close")->show();
 	});
-	listenForSettingChanges<bool>("tokTikUI", [](bool tokTikUI) {
-		if (Utils::modEnabled() && tokTikUI && Utils::isModLoaded("realluke.hard_mode")) FLAlertLayer::create("Heads up!", "<cl>Realluke's Hard Mode</c> is loaded. Things will get really messy, but remember that <cr>you</c> signed up for this.\n\n--<cr>Tok</c><cj>Tik</c>Mode", "Close")->show();
+	listenForSettingChanges<bool>("tokTikUI", [](const bool tokTikUI) {
+		if (Manager::getSharedInstance()->enabled && tokTikUI && Utils::isModLoaded("realluke.hard_mode")) FLAlertLayer::create("Heads up!", "<cl>Realluke's Hard Mode</c> is loaded. Things will get really messy, but remember that <cr>you</c> signed up for this.\n\n--<cr>Tok</c><cj>Tik</c>Mode", "Close")->show();
 	});
 }

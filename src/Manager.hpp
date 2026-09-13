@@ -30,7 +30,7 @@ protected:
 public:
 	int senderTag = -1;
 
-	bool hasCalledAlready = false;
+	bool enabled = false;
 
 	bool originalIsBlending = false;
 	bool originalIsChroma = false;
@@ -39,9 +39,7 @@ public:
 	std::string presidentName = "Trump";
 
 	static Manager* getSharedInstance() {
-		if (!instance) {
-			instance = new Manager();
-		}
+		if (!instance) instance = new Manager();
 		return instance;
 	}
 

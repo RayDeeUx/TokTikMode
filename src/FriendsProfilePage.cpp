@@ -23,15 +23,13 @@ hiimjustin000 for re-creating vanilla GD behavior. --Erymanthus */
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define MAGIC_NUMBER (-3999)
-
 class $modify(MyFriendsProfilePage, FriendsProfilePage) {
 	static void onModify(auto &self) {
-		(void) self.setHookPriority("FriendsProfilePage::setupUsersBrowser", MAGIC_NUMBER);
-		(void) self.setHookPriority("FriendsProfilePage::onClose", MAGIC_NUMBER);
+		(void) self.setHookPriority("FriendsProfilePage::setupUsersBrowser", -3999);
+		(void) self.setHookPriority("FriendsProfilePage::onClose", -3999);
 	}
 	void onClose(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return FriendsProfilePage::onClose(sender);
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return FriendsProfilePage::onClose(sender);
 		// re-creation of original code -- see about.md for credits
 		auto touchDispatcher = CCTouchDispatcher::get();
 		if (m_listLayer) touchDispatcher->unregisterForcePrio(m_listLayer);
@@ -42,7 +40,7 @@ class $modify(MyFriendsProfilePage, FriendsProfilePage) {
 	}
 	void setupUsersBrowser(cocos2d::CCArray* users, UserListType type) {
 		FriendsProfilePage::setupUsersBrowser(users, type);
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return;
 		Utils::showFirstTimeAlert();
 	}
 };

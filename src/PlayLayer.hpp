@@ -46,16 +46,13 @@ total_hours_wasted_here = 398475674839023485403948579403874587654238901579240756
 #include "BanModal.hpp"
 #endif
 
-#define MAGIC_NUMBER (3999) // positive hook prio for the lolz (also because devtools compat) --erymanthus
-
 using namespace geode::prelude;
 
 class $modify(MyPlayLayer, PlayLayer) {
 	struct Fields : FLAlertLayerProtocol {
-
 		#ifndef GEODE_IS_MOBILE
 		virtual void FLAlert_Clicked(FLAlertLayer* alert, bool isButtonTwo) {
-			if (!Utils::modEnabled() || alert->getTag() != 20250119 || !typeinfo_cast<BanModal*>(alert)) return;
+			if (!Manager::getSharedInstance()->enabled || alert->getTag() != 20250119 || !typeinfo_cast<BanModal*>(alert)) return;
 			PauseLayer* pauseLayer = CCScene::get()->getChildByType<PauseLayer>(0);
 			if (isButtonTwo && pauseLayer) return pauseLayer->onQuit(nullptr);
 			if (CCKeyboardDispatcher::get()->getShiftKeyPressed()) return web::openLinkInBrowser("https://www.supremecourt.gov/oral_arguments/argument_transcripts/2024/24-656_1an2.pdf");
@@ -84,9 +81,9 @@ class $modify(MyPlayLayer, PlayLayer) {
 		}
 	};
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("PlayLayer::setupHasCompleted", MAGIC_NUMBER);
-		(void) self.setHookPriority("PlayLayer::addObject", MAGIC_NUMBER);
-		(void) self.setHookPriority("PlayLayer::startGame", MAGIC_NUMBER);
+		(void) self.setHookPriority("PlayLayer::setupHasCompleted", 3999);
+		(void) self.setHookPriority("PlayLayer::addObject", 3999);
+		(void) self.setHookPriority("PlayLayer::startGame", 3999);
 	}
 	void applyWinSize() {
 		if (m_fields->m_newDesignResolution.width == 0 && m_fields->m_newDesignResolution.height == 0) return;
@@ -117,14 +114,14 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 
 	void addObject(GameObject* p0) {
-		if (p0->m_objectID == 2903 && Utils::getBool("gradientCompat") && Utils::modEnabled()) m_fields->m_doNotApply = true;
+		if (p0->m_objectID == 2903 && Utils::getBool("gradientCompat") && Manager::getSharedInstance()->enabled) m_fields->m_doNotApply = true;
 		PlayLayer::addObject(p0);
 	}
 
 	void setupHasCompleted() {
 		PlayLayer::setupHasCompleted();
 
-		if (!Utils::modEnabled() || m_fields->m_doNotApply || !this->getParent()) return;
+		if (!Manager::getSharedInstance()->enabled || m_fields->m_doNotApply || !this->getParent()) return;
 		if (m_level->isPlatformer() && Utils::getBool("disableOnPlatformer")) return;
 		if (!m_level->isPlatformer() && Utils::getBool("disableOnClassic")) return;
 
@@ -227,7 +224,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 	void startGame() {
 		PlayLayer::startGame();
 		const std::string& usaBanMode = Utils::getString("usaBanMode");
-		if (!Utils::isModLoaded("geode.node-ids") || !Utils::modEnabled() || usaBanMode == "Disabled" || Utils::getInt("scotusJudges") <= Utils::getRandInt(1, 8) || !this->getParent()) return;
+		if (!Utils::isModLoaded("geode.node-ids") || !Manager::getSharedInstance()->enabled || usaBanMode == "Disabled" || Utils::getInt("scotusJudges") <= Utils::getRandInt(1, 8) || !this->getParent()) return;
 		UILayer::get()->onPause(nullptr);
 		BanModal::create(Utils::getString("usaBanMode") == "Unbanned")->show();
 	}
@@ -553,14 +550,14 @@ class $modify(MyPlayLayer, PlayLayer) {
 	*/
 
 	void exitPlayLayer(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		// PauseLayer::create(false)->onQuit(nullptr);
 		PlayLayer::onExit();
 		Manager::getSharedInstance()->senderTag = -1;
 	}
 
 	void openFriends(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		m_fields->m_skipZOrder = false;
 		FriendsProfilePage::create(UserListType::Friends)->show();
 		m_fields->m_skipZOrder = true;
@@ -568,14 +565,14 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 
 	void openMyLevels(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		GameManager::get()->playMenuMusic();
 		CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, LevelBrowserLayer::scene(GJSearchObject::create(SearchType::MyLevels))));
 		Manager::getSharedInstance()->senderTag = -1;
 	}
 
 	void openMessages(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		m_fields->m_skipZOrder = false;
 		// MessagesProfilePage::create(false)->show();
 		FLAlertLayer::create(
@@ -588,7 +585,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 
 	void openProfile(CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getSavedBool("interactiveFooterButtons") || !PlayLayer::get()) return;
 		m_fields->m_skipZOrder = false;
 		GameManager::get()->m_menuLayer->onMyProfile(nullptr);
 		m_fields->m_skipZOrder = true;

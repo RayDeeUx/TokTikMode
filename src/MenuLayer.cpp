@@ -18,30 +18,20 @@ License along with TokTikMode; if not, see
 
 /* Source code is self-authored. --Erymanthus */
 
-#include <Geode/modify/MenuLayer.hpp>
 #include "Manager.hpp"
-
-#define PREFERRED_HOOK_PRIO (-3999)
 
 using namespace geode::prelude;
 
-class $modify(MyMenuLayer, MenuLayer) {
-	bool init() {
-		if (!MenuLayer::init()) return false;
-		Manager* manager = Manager::getSharedInstance();
-		if (manager->hasCalledAlready) return true;
-		manager->hasCalledAlready = true;
-
-		const int& userID = GameManager::get()->m_playerUserID.value();
-		// uproxide wanted me to replace "trump" with "topala"
-		// (understandably so, for reasons i wont explain here)
-		// she requested this from me several times in #dev-chat
-		// therefore this is not targeted harassment
-		// the other userID is me btw
-		// user IDs obtained from https://gdbrowser.com profiles
-		// please have mercy
-		manager->presidentName = userID != 227796112 && userID != 10709102 ? "Trump" : "Topala";
-		
-		return true;
-	}
-};
+$on_game(Loaded) {
+	Manager* manager = Manager::getSharedInstance();
+	manager->enabled = Mod::get()->getSettingValue<bool>("enabled");
+	const int& userID = GameManager::get()->m_playerUserID.value();
+	// uproxide wanted me to replace "trump" with "topala"
+	// (understandably so, for reasons i wont explain here)
+	// she requested this from me several times in #dev-chat
+	// therefore this is not targeted harassment
+	// the other userID is me btw
+	// user IDs obtained from https://gdbrowser.com profiles
+	// please have mercy
+	manager->presidentName = userID != 227796112 && userID != 10709102 ? "Trump" : "Topala";
+}

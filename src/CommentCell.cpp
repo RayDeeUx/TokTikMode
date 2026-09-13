@@ -22,16 +22,14 @@ License along with TokTikMode; if not, see
 #include "Manager.hpp"
 #include "Utils.hpp"
 
-#define PREFERRED_HOOK_PRIO (-3999)
-
 using namespace geode::prelude;
 
 class $modify(MyCommentCell, CommentCell) {
 	static void onModify(auto &self) {
-		(void) self.setHookPriority("CommentCell::onGoToLevel", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("CommentCell::onGoToLevel", -3999);
 	}
 	void onGoToLevel(cocos2d::CCObject* sender) {
-		if (!Utils::modEnabled() || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return CommentCell::onGoToLevel(sender);
+		if (!Manager::getSharedInstance()->enabled || !Utils::getBool("tokTikUI") || !Utils::getBool("interactiveFooterButtons") || !PlayLayer::get() || Manager::getSharedInstance()->senderTag == -1) return CommentCell::onGoToLevel(sender);
 		Utils::showGuardrailAlert();
 	}
 };

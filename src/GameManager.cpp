@@ -23,16 +23,15 @@ License along with TokTikMode; if not, see
 #include "Utils.hpp"
 
 #define INFO_LABEL_TWEAKS "raydeeux.infolabeltweaks"
-#define PREFERRED_HOOK_PRIO (-3999)
 
 using namespace geode::prelude;
 
 class $modify(MyGameManager, GameManager) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("GameManager::encodeDataTo", PREFERRED_HOOK_PRIO);
+		(void) self.setHookPriority("GameManager::encodeDataTo", -3999);
 	}
 	void encodeDataTo(DS_Dictionary* dict) {
-		if (!Utils::modEnabled() || !Utils::isModLoaded(INFO_LABEL_TWEAKS)) return GameManager::encodeDataTo(dict);
+		if (!Manager::getSharedInstance()->enabled || !Utils::isModLoaded(INFO_LABEL_TWEAKS)) return GameManager::encodeDataTo(dict);
 		const auto &manager = Manager::getSharedInstance();
 		if (!manager->hasCalledAlready) return GameManager::encodeDataTo(dict);
 		const auto &infoLabelTweaks = Utils::getMod(INFO_LABEL_TWEAKS);

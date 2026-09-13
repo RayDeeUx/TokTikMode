@@ -26,7 +26,7 @@ using namespace geode::prelude;
 
 class $modify(MyCCTouchDispatcher, CCTouchDispatcher) {
 	static void onModify(auto& self) {
-		(void) self.setHookPriority("cocos2d::CCTouchDispatcher::touches", MAGIC_NUMBER);
+		(void) self.setHookPriority("cocos2d::CCTouchDispatcher::touches", 3999);
 	}
 	CCPoint scalePointAroundCenter(const CCPoint& point, const CCPoint& center, float scaleFactor) {
 		CCPoint translatedPoint = point - center;
@@ -39,14 +39,14 @@ class $modify(MyCCTouchDispatcher, CCTouchDispatcher) {
 		auto* touch = static_cast<CCTouch*>(touches->anyObject());
 		if (!touch) return;
 
-		if (!Utils::modEnabled()) return CCTouchDispatcher::touches(touches, event, type);
+		if (!Manager::getSharedInstance()->enabled) return CCTouchDispatcher::touches(touches, event, type);
 
 		PlayLayer* pl = PlayLayer::get();
 		if (!pl) return CCTouchDispatcher::touches(touches, event, type);
 		if (pl->m_level->isPlatformer() && Utils::getBool("disableOnPlatformer")) return CCTouchDispatcher::touches(touches, event, type);
 		if (!pl->m_level->isPlatformer() && Utils::getBool("disableOnClassic")) return CCTouchDispatcher::touches(touches, event, type);
 
-		MyPlayLayer* mpl = static_cast<MyPlayLayer*>(pl);
+		MyPlayLayer* mpl = geode::cast::modify_cast<MyPlayLayer*>(pl);
 		if (!mpl->m_fields->m_initialized) return CCTouchDispatcher::touches(touches, event, type);
 
 		CCPoint pos = touch->getLocation();
