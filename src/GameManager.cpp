@@ -32,7 +32,7 @@ class $modify(MyGameManager, GameManager) {
 	}
 	void encodeDataTo(DS_Dictionary* dict) {
 		if (!Manager::getSharedInstance()->enabled || !Utils::isModLoaded(INFO_LABEL_TWEAKS)) return GameManager::encodeDataTo(dict);
-		const auto &manager = Manager::getSharedInstance();
+		Manager* manager = Manager::getSharedInstance();
 		if (!manager->hasCalledAlready) return GameManager::encodeDataTo(dict);
 		const auto &infoLabelTweaks = Utils::getMod(INFO_LABEL_TWEAKS);
 		infoLabelTweaks->setSettingValue<bool>("blendingDebugText", manager->originalIsBlending);
