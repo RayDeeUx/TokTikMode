@@ -25,7 +25,7 @@ using namespace geode::prelude;
 $on_game(Loaded) {
 	Manager* manager = Manager::getSharedInstance();
 	manager->enabled = Mod::get()->getSettingValue<bool>("enabled");
-	manager->calledAlready = true;
+	manager->hasCalledAlready = true;
 	const int& userID = GameManager::get()->m_playerUserID.value();
 	// uproxide wanted me to replace "trump" with "topala"
 	// (understandably so, for reasons i wont explain here)
