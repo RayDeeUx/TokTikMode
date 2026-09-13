@@ -31,7 +31,7 @@ public:
 	int senderTag = -1;
 
 	bool enabled = false;
-	bool calledAlready = false;
+	bool hasCalledAlready = false;
 
 	bool originalIsBlending = false;
 	bool originalIsChroma = false;
