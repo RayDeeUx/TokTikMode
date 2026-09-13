@@ -20,6 +20,7 @@ License along with TokTikMode; if not, see
 
 #include <Geode/modify/CCScene.hpp>
 #include "PlayLayer.hpp"
+#include "Manager.hpp"
 
 using namespace geode::prelude;
 

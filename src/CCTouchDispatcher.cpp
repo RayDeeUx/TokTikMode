@@ -20,6 +20,7 @@ License along with TokTikMode; if not, see
 
 #include <Geode/modify/CCTouchDispatcher.hpp>
 #include "PlayLayer.hpp"
+#include "Manager.hpp"
 #include "Utils.hpp"
 
 using namespace geode::prelude;
