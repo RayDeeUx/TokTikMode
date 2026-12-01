@@ -1,4 +1,6 @@
 # <c-25f4ee>Tok</c><c-fe2c55>Tik</c>Mode Changelog
+## v1.1.12
+- 2.2091 as a game update was a net negative.
 ## v1.1.11
 - Minor refactors.
 ## v1.1.10
