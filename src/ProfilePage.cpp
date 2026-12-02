@@ -25,6 +25,7 @@ hiimjustin000 for re-creating vanilla GD behavior. --Erymanthus */
 
 using namespace geode::prelude;
 
+#ifdef false
 class $modify(MyProfilePage, ProfilePage) {
 	static void onModify(auto &self) {
 		(void) self.setHookPriority("ProfilePage::onMyLevels", -3999);
@@ -44,3 +45,4 @@ class $modify(MyProfilePage, ProfilePage) {
 		Utils::showFirstTimeAlert();
 	}
 };
+#endif
